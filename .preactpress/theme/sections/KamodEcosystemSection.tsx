@@ -59,15 +59,20 @@ export const KamodEcosystemSection: FunctionalComponent = () => (
 
       <Card class="ph-ecosystem-card">
         <CardHeader>
-          <CardTitle>Kamod AI Audit</CardTitle>
+          <CardTitle>Otok</CardTitle>
         </CardHeader>
         <CardContent>
           <p class="ph-muted">
-            Audit documentation and marketing sites for AI-agent readiness, SEO and content quality.
+            Server-first full-stack framework on Hono, Preact 11 and Vite — HTML first, islands where you need them.
           </p>
           <div class="ph-hero-actions ph-ecosystem-actions">
-            <Button href="/libraries/kamod-ai-audit" variant="outline">
-              View in catalog
+            <Button
+              href="https://github.com/kamod-ch/otok"
+              variant="outline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on GitHub
             </Button>
           </div>
         </CardContent>
