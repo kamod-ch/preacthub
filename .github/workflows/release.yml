@@ -10,7 +10,9 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-      id-token: write
     uses: kamod-ch/.github/.github/workflows/release.yml@main
+    with:
+      # Keep version PRs, but override the shared workflow's npm publish default.
+      publish_command: ""
     secrets:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
