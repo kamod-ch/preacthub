@@ -648,6 +648,8 @@ a[data-slot="button"][data-variant="default"] {
   letter-spacing: -0.01em;
 }
 .ph-install-snippet {
+  min-width: 0;
+  max-width: 100%;
   display: block;
   margin: 0;
   padding: 0.4rem 0.625rem;
@@ -705,7 +707,7 @@ a[data-slot="button"][data-variant="default"] {
   min-height: 0;
 }
 .ph-library-card-link:hover .ph-library-card { transform: translateY(-1px); }
-.ph-library-card .ph-library-card-header { flex: 1; }
+.ph-library-card .ph-library-card-header { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .ph-compat-pills { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0 0 1rem; }
 .ph-compat-pill { font-size: 0.6875rem !important; padding: 0.25rem 0.625rem !important; min-height: 1.75rem !important; border-radius: 999px !important; }
 .ph-compat-pill--native:not([data-variant="default"]) {
@@ -2033,3 +2035,45 @@ a[data-slot="button"][data-variant="default"] {
   color: var(--ph-text-muted);
 }
 .ph-category-count { margin-top: 0.5rem; font-size: 0.875rem; }
+
+/* Task cards and route-specific demonstrations */
+.ph-lab, .ph-check-link { margin-block: 1.25rem 2rem; line-height: 1.6; min-width: 0; }
+.ph-check-link { text-align: center; font-weight: 700; }
+.ph-lab a, .ph-check-link a { color: var(--ph-accent); text-decoration: underline; text-underline-offset: .22em; }
+.ph-task-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1rem; }
+.ph-task-grid > section, .ph-checker, .ph-profile-badge {
+  min-width: 0; padding: clamp(1rem,2.4vw,1.6rem); border-radius: var(--ph-radius-card);
+  background: var(--ph-surface); border: 1px solid var(--ph-border); box-shadow: var(--ph-shadow-card);
+}
+.ph-task-grid :is(h2,h3), .ph-checker :is(h2,h3), .ph-modal h2 { font-size: 1.18rem; font-weight: 700; margin: 0 0 .6rem; }
+.ph-task-grid p, .ph-checker p, .ph-modal p { margin-block: .6rem 1rem; }
+.ph-task-grid a, .ph-task-grid output { display: block; margin-block: .6rem; }
+.ph-lab > p { margin-block: 1rem; }
+.ph-lab details { padding-block: .65rem; border-bottom: 1px solid var(--ph-border); }
+.ph-lab summary { cursor: pointer; font-weight: 600; }
+.ph-lab pre { margin-top: .75rem; background: #181529; color: #f0edff; padding: 1rem; overflow: auto; border-radius: .6rem; font: .85rem/1.65 var(--ph-font-mono); }
+.ph-lab :focus-visible, .ph-modal :focus-visible { outline: 3px solid var(--ph-accent); outline-offset: 3px; }
+.ph-task-grid button, .ph-modal button {
+  background: var(--ph-accent); color: var(--ph-accent-foreground); border-radius: .55rem;
+  padding: .55rem .95rem; cursor: pointer; min-height: 44px; min-width: 44px; font-weight: 600;
+}
+.ph-task-grid button:disabled { opacity: .55; cursor: default; }
+.ph-product, .ph-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: .75rem; }
+.ph-product span { flex: 1; min-width: 6rem; }
+.ph-modal.ph-modal {
+  background: var(--ph-surface); color: var(--ph-text); width: min(25rem,90vw);
+  border: 1px solid var(--ph-border); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 15px 60px #09062244;
+}
+dialog.ph-modal { margin: auto; }
+.ph-scrim, [data-slot="dialog-overlay"]:has(+ .ph-modal) { position: fixed; inset: 0; z-index: 90; background: #110d2466; }
+dialog.ph-modal::backdrop { background: #110d2466; }
+div.ph-modal.ph-modal { position: fixed; z-index: 91; top: 50%; left: 50%; translate: -50% -50%; transform: none; }
+.ph-checker label { display: block; font-weight: 600; }
+.ph-checker input { display:block; max-width: 100%; margin: .5rem 0 1rem; }
+.ph-checker input::file-selector-button { padding: .3rem .6rem; background: var(--ph-surface-muted); border: 1px solid var(--ph-border); cursor: pointer; }
+.ph-checker textarea { display: block; width: 100%; background: var(--ph-background); padding: 1rem; margin: .6rem 0 1rem; border: 1px solid var(--ph-text-muted); border-radius: .6rem; font: .92rem/1.5 var(--ph-font-mono); }
+.ph-checker article { border-top: 1px solid var(--ph-border); padding-block: .8rem; }
+.ph-checker article, .ph-profile-badge code { overflow-wrap: anywhere; }
+.ph-checker [role="alert"] { font-weight: 700; color: var(--destructive); }
+
+.ph-catalog-link { color: var(--ph-accent); text-decoration: underline; cursor: pointer; overflow-wrap: anywhere; }

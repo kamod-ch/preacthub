@@ -6,12 +6,12 @@
   "author": "Klaus Zahiragic <watzak>",
   "scripts": {
     "dev": "preactpress dev",
-    "check": "tsx scripts/sync-library-doc-metadata.ts --check && tsx scripts/sync-doc-check-links.ts --check && preactpress check",
-    "sync:doc-metadata": "tsx scripts/sync-library-doc-metadata.ts",
-    "sync:doc-check-links": "tsx scripts/sync-doc-check-links.ts",
-    "validate:catalog": "tsx scripts/validate-catalog.ts",
+    "check": "node --import tsx scripts/sync-library-doc-metadata.ts --check && node --import tsx scripts/sync-doc-check-links.ts --check && preactpress check",
+    "sync:doc-metadata": "node --import tsx scripts/sync-library-doc-metadata.ts",
+    "sync:doc-check-links": "node --import tsx scripts/sync-doc-check-links.ts",
+    "validate:catalog": "node --import tsx scripts/validate-catalog.ts",
     "check:links": "tsx scripts/check-library-links.ts",
-    "verify:seo": "tsx scripts/verify-seo.ts",
+    "verify:seo": "node --import tsx scripts/verify-seo.ts",
     "migrate:catalog": "tsx scripts/migrate-library-catalog.ts",
     "deploy:all-inkl": "bash scripts/deploy-all-inkl.sh",
     "deploy:all-inkl:ftps": "bash scripts/deploy-all-inkl-ftps.sh",
@@ -50,7 +50,11 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@radix-ui/react-dialog": "1.1.15",
+    "nanostores": "1.5.5",
+    "@nanostores/preact": "1.1.1",
+    "preact-render-to-string": "6.8.4"
   },
   "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0"
 }

@@ -24,7 +24,7 @@ import {
 import { loadLibraryDirectory } from "./library-node";
 import { buildBlankSubmissionIssueUrl } from "./library-submission";
 import { findRelatedProjects } from "./related-projects";
-import { canonicalAbsoluteUrl, isNoindexRoute, normalizeLibraryRoute } from "./seo";
+import { canonicalRoute, canonicalAbsoluteUrl, isNoindexRoute, normalizeLibraryRoute } from "./seo";
 
 export interface RouteLibraryData {
   directory: LibraryDirectory;
@@ -52,7 +52,7 @@ export function getRouteLibraryData(root: string, route: string): RouteLibraryDa
   const directory = loadLibraryDirectory(root);
   const normalizedRoute = normalizeLibraryRoute(route);
 
-  const comparePair = parseCompareRoute(normalizedRoute);
+  const comparePair = parseCompareRoute(canonicalRoute(normalizedRoute));
   if (comparePair) {
     const [slugA, slugB] = comparePair;
     const libA = directory.bySlug.get(slugA);
@@ -122,7 +122,7 @@ export function attachLibraryPageMeta(root: string, route: string, page: PageVie
     page = {
       ...page,
       title: route === "/"
-        ? "PreactHub – Discover Preact, frontend and AI developer tools"
+        ? "Discover Preact libraries and AI developer tools"
         : "Browse Preact Libraries – Search, Filter and Compare",
       description: route === "/"
         ? "Discover the best Preact, frontend and AI developer tools with compatibility notes, curated categories and practical guidance."

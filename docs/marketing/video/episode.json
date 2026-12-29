@@ -1,0 +1,17 @@
+{
+  "title":"Where does focus go when a Preact dialog opens?",
+  "url":"https://preacthub.com/guides/preact-dialog/",
+  "description":"Native HTML and Kamod UI open the same prompt in Preact. Watch the first focus target and the return after Escape. Recorded with headless Firefox 157.0. I maintain PreactHub and work on Kamod UI.",
+  "shots":[
+    [0,4,"overview","Show both controls and the question.","Open a dialog in Preact.\nWhere does keyboard focus go?"],
+    [4,8,"native","Show focus on the native trigger.","Here’s the browser’s native dialog.\nI’ll press Enter."],
+    [8,13,"nativeOpen","Open it. Highlight the focused button.","The browser puts focus on Cancel.\nOne more Enter would activate it."],
+    [13,17,"nativeReturn","Press Escape. Keep the trigger visible.","Escape brings me back\nto the button I started from."],
+    [17,21,"kamod","Focus the Kamod trigger.","Now the same prompt in Kamod UI,\na kit I work on."],
+    [21,26,"kamodOpen","Press Enter. Highlight the panel.","This time the panel has focus.\nCancel is visible, but not selected."],
+    [26,30,"kamodTab","Press Tab once.","One Tab moves focus to Cancel."],
+    [30,34,"kamodReturn","Press Escape and hold.","Escape brings me back here too."],
+    [34,38,"overview","Show the browser version.","That’s one Firefox test.\nTry your own keyboard flow."],
+    [38,42,"end","Display the clean guide URL.","The full comparison includes Radix.\nTry it on PreactHub."]
+  ]
+}

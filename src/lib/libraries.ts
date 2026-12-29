@@ -224,7 +224,7 @@ export function libraryUrl(slug: string): string {
 }
 
 export function compareUrl(a: string, b: string): string {
-  return `/compare/${a}-vs-${b}`;
+  return `/compare/${[a,b].sort().join("-vs-")}`;
 }
 
 export function parseCompareSlug(value: string): [string, string] | undefined {
@@ -233,7 +233,7 @@ export function parseCompareSlug(value: string): [string, string] | undefined {
   if (idx <= 0) return undefined;
   const a = value.slice(0, idx);
   const b = value.slice(idx + marker.length);
-  if (!a || !b || a === b) return undefined;
+  if (!a || !b || a === b || b.includes(marker) || /[/?#]/.test(value)) return undefined;
   return [a, b];
 }
 

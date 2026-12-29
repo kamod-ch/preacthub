@@ -33,7 +33,7 @@ export function DetailQuickStart({
           <CardTitle>Quick start</CardTitle>
         </CardHeader>
         <CardContent class="ph-quick-start-content">
-          {installCommand ? <CodeBlock title="Installation" code={installCommand} /> : null}
+          {installCommand ? <CodeBlock title="Installation" installation="profile" code={installCommand} /> : null}
           {showViteConfig ? (
             <CodeBlock title="Vite configuration" code={VITE_COMPAT_SNIPPET} language="ts" />
           ) : null}

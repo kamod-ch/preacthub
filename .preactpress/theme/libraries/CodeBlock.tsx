@@ -1,9 +1,11 @@
+import { copyText, track } from "../../../src/lib/events";
 import { useState } from "preact/hooks";
 
 type CodeBlockProps = {
   title: string;
   code: string;
   language?: string;
+  installation?: "profile" | "footer";
 };
 
 function CopyIcon() {
@@ -86,19 +88,15 @@ function editorTabLabel(title: string, language: string): string {
   return title;
 }
 
-export function CodeBlock({ title, code, language = "bash" }: CodeBlockProps) {
+export function CodeBlock({ title, code, installation, language = "bash" }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
   const lines = code.split("\n");
   const terminal = isTerminalLanguage(language);
 
   async function copy(): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
-    } catch {
-      setCopied(false);
-    }
+    const ok = await copyText(code, installation ? () => track("install_copy", installation) : undefined);
+    setCopied(ok);
+    if (ok) window.setTimeout(() => setCopied(false), 1400);
   }
 
   return (

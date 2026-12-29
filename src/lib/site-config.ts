@@ -67,3 +67,8 @@ export function analyticsHeadTags(config: AnalyticsConfig): Array<
     ],
   ];
 }
+
+export function matomoEventsEnabled(env: NodeJS.ProcessEnv) {
+  return env.PREACTPRESS_INCLUDE_MATOMO === "true" && env.PREACTHUB_EVENTS === "matomo"
+    && env.PREACTHUB_EVENT_APPROVAL === "true" && !env.PREACTHUB_ANALYTICS?.trim();
+}

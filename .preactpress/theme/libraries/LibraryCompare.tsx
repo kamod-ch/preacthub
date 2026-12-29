@@ -1,3 +1,5 @@
+import { NotesLinks } from "../lab/Notes";
+import { Island, type LabData } from "../lab/Island";
 import type { ComponentChildren } from "preact";
 import { Button, Card, CardContent, CardHeader, CardTitle } from "@kamod-ch/ui";
 import { getCategory } from "../../../src/lib/categories";
@@ -35,7 +37,7 @@ function RuntimeRow({ library }: { library: PreactLibrary }) {
   );
 }
 
-export function LibraryCompare({ libraries }: { libraries: [PreactLibrary, PreactLibrary] }) {
+export function LibraryCompare({ libraries, lab }: { lab?: LabData; libraries: [PreactLibrary, PreactLibrary] }) {
   const [left, right] = libraries;
 
   return (
@@ -49,6 +51,13 @@ export function LibraryCompare({ libraries }: { libraries: [PreactLibrary, Preac
         </div>
       </header>
 
+      {lab?.kind === "carts" && <section class="ph-prose">
+        <h2>Build the same shopping cart</h2>
+        <p>Choose Nano Stores when a store also serves non-Preact consumers. Choose Signals for state that lives with a Preact view. Try adding two items, removing one and resetting. Each cart owns its state.</p>
+        <Island data={lab}/>
+        <NotesLinks from="comparison"/>
+        <p>29 December 2026 · Preact 11.3.0, nanostores 1.5.5, @nanostores/preact 1.1.1 and @preact/signals 2.12.0. This compares local state and an empty server render. Persistence, performance and Zustand are outside the test.</p>
+      </section>}
       <div class="ph-compare-grid">
         {[left, right].map((library) => {
           const category = getCategory(library.category);

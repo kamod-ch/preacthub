@@ -14,21 +14,23 @@ tags:
   - ui
   - components
   - kamod
-packageName: kamod-ui
-npmUrl: 'https://www.npmjs.com/package/kamod-ui'
-installCommand: npm install kamod-ui
+packageName: '@kamod-ch/ui'
+repositoryUrl: 'https://github.com/kamod-ch/kamod-ui'
+documentationUrl: 'https://kamod-ch.github.io/kamod-ui/'
+npmUrl: 'https://www.npmjs.com/package/@kamod-ch/ui'
+installCommand: npm install @kamod-ch/ui
 islands: true
 esm: true
 ---
 
 ## Introduction
 
-kamod-ui is tracked in PreactHub because it is relevant for Preact applications, migrations, ecosystem comparisons or adjacent tooling.
+Kamod UI provides composable Preact controls. PreactHub and Kamod UI share a maintainer.
 
 ## Installation
 
 ```bash
-npm install kamod-ui
+npm install @kamod-ch/ui
 ```
 
 ## Preact configuration
@@ -38,8 +40,31 @@ No `preact/compat` alias is required for the primary API.
 ## Example
 
 ```tsx
-export function Example() {
-  return <section>kamod-ui can be evaluated inside a Preact component.</section>;
+/** @jsxImportSource preact */
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from "@kamod-ch/ui/dialog";
+
+export function Kamod({ onStart }: { onStart?: () => void }) {
+  return (
+    <Dialog
+      onOpenChange={(open) => {
+        if (open) onStart?.();
+      }}
+    >
+      <DialogTrigger>Open Kamod dialog</DialogTrigger>
+      <DialogContent class="ph-modal" showCloseButton={false}>
+        <DialogTitle>Discard changes?</DialogTitle>
+        <DialogDescription>This is a demo. No data will change.</DialogDescription>
+        <DialogClose>Cancel</DialogClose>
+      </DialogContent>
+    </Dialog>
+  );
 }
 ```
 

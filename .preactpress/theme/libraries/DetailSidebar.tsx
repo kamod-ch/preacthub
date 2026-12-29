@@ -1,3 +1,4 @@
+import { track } from "../../../src/lib/events";
 import { Alert, Button, Card, CardContent, CardHeader, CardTitle } from "@kamod-ch/ui";
 import type { ComponentChildren } from "preact";
 import { compareUrl, computeHealthScore, healthScoreInputFromLibrary } from "../../../src/lib/libraries";
@@ -101,7 +102,7 @@ export function DetailSidebar({
             <SidebarSection label="Links">
               <div class="ph-sidebar-link-row">
                 {links.map((link) => (
-                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                  <a onClick={link.label === "Documentation" ? () => track("docs_open", "profile") : undefined} key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
                     {link.label}
                     <span aria-hidden="true"> ↗</span>
                   </a>

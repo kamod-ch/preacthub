@@ -113,22 +113,20 @@ export function getLibraryContentRewrites(root: string): Record<string, string> 
 }
 
 export function getComparePaths(root: string): Array<{ params: { pair: string } }> {
-  const directory = loadLibraryDirectory(root);
-  const seen = new Set<string>();
-  const paths: Array<{ params: { pair: string } }> = [];
+  return comparisonPaths(loadLibraryDirectory(root).libraries);
+}
 
-  for (const library of directory.libraries) {
-    for (const altSlug of library.alternatives ?? []) {
-      if (library.slug === altSlug) continue;
-      if (!directory.bySlug.has(altSlug)) continue;
-      const pair = compareUrl(library.slug, altSlug).replace("/compare/", "");
-      if (seen.has(pair)) continue;
-      seen.add(pair);
-      paths.push({ params: { pair } });
+export function comparisonPaths(libraries: Pick<PreactLibrary, "slug" | "alternatives">[]) {
+  const known = new Set(libraries.map(l => l.slug));
+  const pairs = new Set<string>();
+  for (const {slug, alternatives} of libraries) {
+    for (const alt of alternatives ?? []) {
+      if (slug === alt || !known.has(alt)) continue;
+      pairs.add(compareUrl(slug, alt).slice("/compare/".length));
+      pairs.add(`${slug}-vs-${alt}`); // Preserve only previously linked directions.
     }
   }
-
-  return paths.sort((a, b) => a.params.pair.localeCompare(b.params.pair));
+  return [...pairs].sort().map(pair => ({params: {pair}}));
 }
 
 export function loadLibraryEntries(root: string): LibraryEntry[] {

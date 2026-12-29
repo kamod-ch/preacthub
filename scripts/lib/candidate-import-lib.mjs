@@ -1,3 +1,5 @@
+import { stripMarkdownInlineCode, normalizePackageName } from "../../src/lib/package-name.mjs";
+export { stripMarkdownInlineCode, normalizePackageName };
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -44,14 +46,6 @@ export function slugify(value) {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "") || "library"
   );
-}
-
-export function stripMarkdownInlineCode(value) {
-  return String(value).trim().replace(/^`+/, "").replace(/`+$/, "");
-}
-
-export function normalizePackageName(name) {
-  return stripMarkdownInlineCode(name).toLowerCase();
 }
 
 export function normalizeRepositoryUrl(url) {

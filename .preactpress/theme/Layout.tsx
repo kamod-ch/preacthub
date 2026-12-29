@@ -1,3 +1,8 @@
+import { ProfileBadge } from "./lab/ProfileBadge";
+import { Archive } from "./lab/Notes";
+import { Study } from "./lab/Study";
+import { Island } from "./lab/Island";
+import { UiTasks } from "./lab/UiTasks";
 import type { FunctionalComponent } from "preact";
 import { useEffect, useMemo } from "preact/hooks";
 import {
@@ -119,6 +124,7 @@ const Layout: FunctionalComponent<LayoutProps> = ({ site, themeConfig, routePath
         {showHomeLanding && directory ? (
           <>
             <HeroSection directory={directory} />
+            <p class="ph-check-link"><a href="/tools/preact-compatibility-checker/">Check your package.json locally →</a></p>
             <StatsSection directory={directory} />
             <FeaturedSection directory={directory} />
             <CategoriesSection directory={directory} />
@@ -136,7 +142,7 @@ const Layout: FunctionalComponent<LayoutProps> = ({ site, themeConfig, routePath
         {isCategoryPage && directory && currentCategory ? (
           <section class="ph-page-intro ph-category-page-intro">
             <div class="ph-section-eyebrow">{isAiCategoryPage ? "AI Category" : "Category"}</div>
-            <h1>{currentCategory.name}</h1>
+            <h1>{currentCategory.slug === "ui" ? "Preact UI component libraries" : currentCategory.name}</h1>
             <p class="ph-muted">{currentCategory.description}</p>
             <p class="ph-category-count ph-muted" aria-live="polite">
               {directory.libraries.length} {directory.libraries.length === 1 ? "tool" : "tools"} available
@@ -144,13 +150,14 @@ const Layout: FunctionalComponent<LayoutProps> = ({ site, themeConfig, routePath
           </section>
         ) : null}
 
+        {isCategoryPage && currentCategory?.slug === "ui" ? <UiTasks /> : null}
         {showAiOverview && directory ? <AiOverviewSection directory={directory} /> : null}
 
         {showLibrariesDirectory && directory ? (
           <LibraryFilters directory={directory} isAiCategory={isAiCategoryPage} />
         ) : null}
 
-        {isCompare && compareLibraries ? <LibraryCompare libraries={compareLibraries} /> : null}
+        {isCompare && compareLibraries ? <LibraryCompare lab={meta.lab} libraries={compareLibraries} /> : null}
 
         {isLibraryDetail && currentLibrary && editorial ? (
           <LibraryDetailPage
@@ -162,6 +169,7 @@ const Layout: FunctionalComponent<LayoutProps> = ({ site, themeConfig, routePath
           />
         ) : null}
 
+        {isLibraryDetail && currentLibrary && <ProfileBadge key={currentLibrary.slug} slug={currentLibrary.slug}/>}
         {isUnknownLibrary && meta.unknownLibrarySlug ? (
           <LibraryNotFound slug={meta.unknownLibrarySlug} />
         ) : null}
@@ -199,6 +207,9 @@ const Layout: FunctionalComponent<LayoutProps> = ({ site, themeConfig, routePath
             </header>
             <Separator class="my-6" />
             {renderedPage}
+            {meta.issues && <Archive issues={meta.issues}/>}
+            {meta.lab?.kind === "checker" && <Island data={meta.lab}/>}
+            {meta.lab?.kind === "dialogs" && <><Island data={meta.lab}/><Study/></>}
           </article>
         ) : null}
       </main>

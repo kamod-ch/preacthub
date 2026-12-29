@@ -1,3 +1,4 @@
+import { track } from "../../../src/lib/events";
 import { Button } from "@kamod-ch/ui";
 import { compareUrl, compatibilityStatusLabel } from "../../../src/lib/libraries";
 import {
@@ -12,7 +13,7 @@ import { PackageNameChip } from "./PackageNameChip";
 
 function ExternalLinkButton({ href, label }: { href: string; label: string }) {
   return (
-    <Button href={href} variant="outline" size="sm" target="_blank" rel="noopener noreferrer">
+    <Button onClick={label === "Documentation" ? () => track("docs_open", "profile") : undefined} href={href} variant="outline" size="sm" target="_blank" rel="noopener noreferrer">
       {label}
       <span class="ph-external-link-indicator" aria-hidden="true"> ↗</span>
     </Button>
@@ -73,6 +74,10 @@ export function DetailHero({
           {links.map((link) => (
             <ExternalLinkButton key={link.href} href={link.href} label={link.label} />
           ))}
+          {["radix-ui","kamod-ui"].includes(library.slug) &&
+            <a href="/guides/preact-dialog/">Try the dialog comparison</a>}
+          {["nanostores-preact","preact-signals"].includes(library.slug) &&
+            <a href="/compare/nanostores-preact-vs-preact-signals/#demo">Compare stores · run the cart</a>}
           {compareTarget ? (
             <Button href={compareUrl(library.slug, compareTarget.slug)} variant="ghost" size="sm">
               Compare with {compareTarget.name}

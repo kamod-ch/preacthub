@@ -226,7 +226,7 @@ describe("health score", () => {
 describe("routing and linking", () => {
   it("builds library URLs", () => {
     expect(libraryUrl("preact-signals")).toBe("/libraries/preact-signals");
-    expect(compareUrl("tanstack-query", "swr")).toBe("/compare/tanstack-query-vs-swr");
+    expect(compareUrl("tanstack-query", "swr")).toBe("/compare/swr-vs-tanstack-query");
   });
 
   it("detects duplicate slugs", () => {

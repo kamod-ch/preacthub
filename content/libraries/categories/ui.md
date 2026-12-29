@@ -1,7 +1,7 @@
 ---
 entryType: category
-title: Best UI Component Libraries for Preact
-description: Discover UI component libraries and accessible primitives for Preact.
+title: Preact UI component libraries, icons and dialogs
+description: Compare Preact UI component libraries, find SVG icons and try a dialog before choosing your stack.
 ---
 
 # UI Components

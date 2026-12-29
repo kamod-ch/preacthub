@@ -34,4 +34,6 @@ export interface ThemeMetaRecord extends Record<string, unknown> {
   librarySubmission?: SubmissionMeta;
   compareLibraries?: [PreactLibrary, PreactLibrary];
   unknownLibrarySlug?: string;
+  issues?: import("../../src/lib/notes-node").Issue[];
+  lab?: import("./lab/Island").LabData;
 }

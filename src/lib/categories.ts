@@ -13,7 +13,8 @@ export const categories = [
   {
     slug: "ui",
     name: "UI Components",
-    description: "Component libraries and accessible UI primitives.",
+    seoTitle: "Preact UI component libraries, icons and dialogs",
+    description: "Compare Preact UI component libraries, find SVG icons and try a dialog before choosing your stack.",
     icon: "◧",
     section: "preact",
   },

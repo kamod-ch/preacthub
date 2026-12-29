@@ -1,3 +1,5 @@
+import { NotesLinks } from "../lab/Notes";
+import { track } from "../../../src/lib/events";
 import type { FunctionalComponent } from "preact";
 import { syncdingLinks } from "../../../src/lib/syncding-links";
 import { CodeBlock } from "../libraries/CodeBlock";
@@ -17,7 +19,7 @@ export const SiteFooter: FunctionalComponent<{ directory?: LibraryDirectoryMeta 
             The curated directory for the Preact ecosystem. Community-maintained, compatibility-aware and focused on practical implementation guidance.
           </p>
           <div class="ph-footer-code-wrap">
-            <CodeBlock title="Install Preact" code="npm install preact" />
+            <CodeBlock title="Install Preact" installation="footer" code="npm install preact" />
           </div>
         </div>
         <div>
@@ -40,11 +42,11 @@ export const SiteFooter: FunctionalComponent<{ directory?: LibraryDirectoryMeta 
         </div>
         <div>
           <h2>Resources</h2>
+          <p><NotesLinks from="footer"/></p>
           <ul>
-            <li><a href="https://preactjs.com/guide/v10/getting-started/" target="_blank" rel="noopener noreferrer">Preact docs</a></li>
-            <li><a href="https://preactjs.com/guide/v10/switching-to-preact/" target="_blank" rel="noopener noreferrer">Switching to Preact</a></li>
+            <li><a onClick={() => track("docs_open","footer")} href="https://preactjs.com/guide/v10/getting-started/" target="_blank" rel="noopener noreferrer">Preact docs</a></li>
+            <li><a onClick={() => track("docs_open","footer")} href="https://preactjs.com/guide/v10/switching-to-preact/" target="_blank" rel="noopener noreferrer">Switching to Preact</a></li>
             <li><a href="https://github.com/kamod-ch/preacthub" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
-            <li><a href="/libraries/kamod-ai-audit">Kamod AI Audit</a></li>
             <li><a href="https://github.com/kamod-ch/kamod-ai-audit" target="_blank" rel="noopener noreferrer">Audit your site</a></li>
             <li>
               <a

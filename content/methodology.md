@@ -85,3 +85,7 @@ Optional badges such as **Verified for Preact** or **SSR Ready** are awarded onl
 
 - [Submit a library](/submit) through the structured form (no account required on PreactHub—GitHub handles the issue).
 - Read [CONTRIBUTING.md](https://github.com/kamod-ch/preacthub/blob/main/CONTRIBUTING.md) for the maintainer review workflow.
+
+## README badges
+
+“Listed on PreactHub” links to a public catalog profile. It confirms inclusion only. The image carries no testing claim, payment or ranking. We count successful copies separately from verified placements. Please check the linked profile before adding the Markdown.

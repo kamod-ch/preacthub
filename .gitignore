@@ -21,3 +21,5 @@ docs/*
 docs/import/*
 !docs/import/preacthub-candidates.md
 pi-session/
+!docs/marketing/
+!docs/marketing/**

@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { runCli } from "./run-cli";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -61,20 +61,16 @@ describe("candidate import helpers", () => {
   });
 
   it("skips already-imported slugs with --skip-existing", () => {
-    const result = spawnSync(
-      "node",
-      [
-        "scripts/import-library-candidates.mjs",
-        "--priority",
-        "2",
-        "--limit",
-        "20",
-        "--skip-existing",
-        "--report",
-        "data/import/preacthub-candidates.json",
-      ],
-      { cwd: process.cwd(), encoding: "utf8" },
-    );
+    const result = runCli([
+      "scripts/import-library-candidates.mjs",
+      "--priority",
+      "2",
+      "--limit",
+      "20",
+      "--skip-existing",
+      "--report",
+      "data/import/preacthub-candidates.json",
+    ]);
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("All matching candidates are already imported.");

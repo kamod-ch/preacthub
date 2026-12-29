@@ -1,5 +1,5 @@
 import { categories, isAiCategory, categoryRoute } from "./categories";
-import { parseCompareSlug } from "./libraries";
+import { compareUrl, parseCompareSlug } from "./libraries";
 import { absoluteSiteUrl, normalizeSiteUrl, PREACTHUB_PRODUCTION_URL } from "./site-config";
 
 const categorySlugs = new Set<string>(categories.map((category) => category.slug));
@@ -28,11 +28,12 @@ export function isLegacySubmitAlias(route: string): boolean {
 }
 
 export function isNoindexRoute(route: string): boolean {
-  return route === "/404" || isLibraryAliasRoute(route) || isLegacySubmitAlias(route);
+  return !isCanonicalCompareRoute(route) || route === "/404" || isLibraryAliasRoute(route) || isLegacySubmitAlias(route);
 }
 
 export function canonicalRoute(route: string): string {
-  return normalizeLibraryRoute(route);
+  const pair = route.startsWith("/compare/") && parseCompareSlug(route.slice("/compare/".length).replace(/\/$/, ""));
+  return pair ? compareUrl(...pair) : normalizeLibraryRoute(route);
 }
 
 export function canonicalAbsoluteUrl(route: string, siteUrl: string = PREACTHUB_PRODUCTION_URL): string {
@@ -41,10 +42,10 @@ export function canonicalAbsoluteUrl(route: string, siteUrl: string = PREACTHUB_
 
 export function isCanonicalCompareRoute(route: string): boolean {
   if (!route.startsWith("/compare/")) return true;
-  const pair = parseCompareSlug(route.slice("/compare/".length));
+  const clean = route.replace(/\/$/, "");
+  const pair = parseCompareSlug(clean.slice("/compare/".length));
   if (!pair) return false;
-  const [left, right] = pair;
-  return left.localeCompare(right) <= 0;
+  return compareUrl(...pair) === clean;
 }
 
 export function shouldIncludeRouteInSitemap(route: string): boolean {
@@ -95,7 +96,7 @@ export function buildSitemapXml(
   ].join("\n");
 }
 
-function escapeXml(value: string): string {
+export function escapeXml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -184,7 +185,6 @@ export function patchProductionHtmlHead(
 
 function ensureAbsoluteCanonical(html: string, route: string, siteUrl: string): string {
   const canonical = canonicalAbsoluteUrl(route, siteUrl);
-  if (html.includes(`href="${canonical}"`)) return html;
 
   const withoutCanonical = html.replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi, "");
   return withoutCanonical.replace(

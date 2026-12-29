@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:04,000
+Open a dialog in Preact.
+Where does keyboard focus go?
+
+2
+00:00:04,000 --> 00:00:08,000
+Here’s the browser’s native dialog.
+I’ll press Enter.
+
+3
+00:00:08,000 --> 00:00:13,000
+The browser puts focus on Cancel.
+One more Enter would activate it.
+
+4
+00:00:13,000 --> 00:00:17,000
+Escape brings me back
+to the button I started from.
+
+5
+00:00:17,000 --> 00:00:21,000
+Now the same prompt in Kamod UI,
+a kit I work on.
+
+6
+00:00:21,000 --> 00:00:26,000
+This time the panel has focus.
+Cancel is visible, but not selected.
+
+7
+00:00:26,000 --> 00:00:30,000
+One Tab moves focus to Cancel.
+
+8
+00:00:30,000 --> 00:00:34,000
+Escape brings me back here too.
+
+9
+00:00:34,000 --> 00:00:38,000
+That’s one Firefox test.
+Try your own keyboard flow.
+
+10
+00:00:38,000 --> 00:00:42,000
+The full comparison includes Radix.
+Try it on PreactHub.

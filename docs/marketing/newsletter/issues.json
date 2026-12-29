@@ -1,0 +1,14 @@
+[
+  {
+    "id":"01",
+    "published":null,
+    "title":"One dialog, two carts and a local dependency check",
+    "preview":"What changed when we tested small Preact integrations in Firefox?",
+    "items":[
+      {"text":"Native and Radix focused Cancel. Kamod focused the panel. All three returned focus to their trigger after Escape.","path":"/guides/preact-dialog/"},
+      {"text":"Nano Stores and Signals produced the same item counts after two additions, a removal and a reset. The second cart stayed independent.","path":"/compare/nanostores-preact-vs-preact-signals/"},
+      {"text":"The local checker found a Signals profile and left an unknown package unclassified. Reset cleared the input.","path":"/tools/preact-compatibility-checker/"}
+    ],
+    "limit":"The dialog and cart checks used headless Firefox 157.0. Other engines and assistive technology still need tests. PreactHub and Kamod UI share a maintainer."
+  }
+]
