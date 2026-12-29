@@ -77,6 +77,15 @@ const config = {
     description: "Discover the best Preact, frontend and AI developer tools with compatibility notes and curated categories.",
   },
   theme: "./theme/Layout.tsx",
+  favicon: false,
+  head: [
+    ["link", { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" }],
+    ["link", { rel: "icon", href: "/favicon-dark.ico", sizes: "16x16 32x32 48x48", media: "(prefers-color-scheme: dark)" }],
+    ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
+    ["link", { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: light)" }],
+    ["link", { rel: "icon", href: "/favicon-32-dark.png", type: "image/png", sizes: "32x32", media: "(prefers-color-scheme: dark)" }],
+    ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
+  ],
   markdown: {
     html: false,
     emoji: true,
