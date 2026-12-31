@@ -1,0 +1,55 @@
+name: PreactHub daily library review
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+      timezone: Europe/Vienna
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  review:
+    if: >-
+      github.repository == 'kamod-ch/preacthub' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'issue_comment' ||
+      (!github.event.issue.pull_request && github.event.sender.id == 8505970 &&
+      github.event.issue.user.login == 'github-actions[bot]' &&
+      startsWith(github.event.comment.body, '/')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    concurrency:
+      group: preacthub-catalog-ledger
+      queue: max
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node --test scripts/review/checks.mjs
+      - name: Scope publisher to this repository
+        if: github.event_name == 'issue_comment' && vars.PREACTHUB_REVIEW_CLIENT_ID != ''
+        id: publisher
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.PREACTHUB_REVIEW_CLIENT_ID }}
+          private-key: ${{ secrets.PREACTHUB_REVIEW_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+      - name: Review candidates
+        run: node scripts/review/run.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REVIEW_TOKEN: ${{ steps.publisher.outputs.token || (github.event_name == 'issue_comment' && secrets.PREACTHUB_REVIEW_TOKEN) || '' }}
